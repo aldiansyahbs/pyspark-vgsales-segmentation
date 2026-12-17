@@ -1,0 +1,1013 @@
+{
+  "mlflow_experiment": "vgsales-pyspark-segmentation",
+  "dataset_stats": {
+    "raw_rows": 16598,
+    "cleaned_rows": 16327,
+    "dropped_rows": 271,
+    "min_titles_threshold": 3,
+    "segments_before_filter": 293,
+    "segments_after_filter": 262,
+    "segments_filtered_out": 31
+  },
+  "skewness": {
+    "before_log1p": {
+      "title_count": 2.0149,
+      "total_global_sales": 2.991,
+      "avg_global_sales": 3.1124,
+      "na_share": -0.2991,
+      "eu_share": 0.9734,
+      "jp_share": 1.4405,
+      "other_share": 0.7451,
+      "avg_release_year": -0.7145
+    },
+    "after_log1p": {
+      "title_count": 0.0652,
+      "total_global_sales": 0.0594,
+      "avg_global_sales": 1.6161,
+      "na_share": -0.2991,
+      "eu_share": 0.9734,
+      "jp_share": 1.4405,
+      "other_share": 0.7451,
+      "avg_release_year": -0.7145
+    }
+  },
+  "legacy_baseline": {
+    "run_name": "legacy_stringindexer_k5",
+    "algorithm": "KMeans",
+    "transform_mode": "legacy_stringindexer",
+    "k": 5,
+    "seed": 42,
+    "n_segments": 293,
+    "n_active_clusters": 5,
+    "silhouette": 0.4888,
+    "wssse": 254.7837,
+    "cluster_sizes": {
+      "0": 87,
+      "1": 59,
+      "2": 62,
+      "3": 8,
+      "4": 77
+    },
+    "min_cluster_size": 8,
+    "max_cluster_size": 87,
+    "top_examples": {
+      "0": [
+        "NES / Platform (95.8M)",
+        "GB / Role-Playing (88.2M)",
+        "X360 / Role-Playing (72.0M)"
+      ],
+      "1": [
+        "DS / Puzzle (84.3M)",
+        "PC / Simulation (51.9M)",
+        "PS3 / Fighting (51.7M)"
+      ],
+      "2": [
+        "X360 / Misc (92.0M)",
+        "XB / Action (49.3M)",
+        "GB / Puzzle (47.5M)"
+      ],
+      "3": [
+        "PS3 / Action (307.9M)",
+        "Wii / Sports (292.1M)",
+        "X360 / Shooter (278.5M)"
+      ],
+      "4": [
+        "PS2 / Racing (156.3M)",
+        "X360 / Sports (139.1M)",
+        "DS / Misc (137.8M)"
+      ]
+    }
+  },
+  "raw_kmeans_at_winner_k": {
+    "run_name": "KMeans_raw_scaled_k4_seed42",
+    "algorithm": "KMeans",
+    "transform_mode": "raw_scaled",
+    "k": 4,
+    "seed": 42,
+    "n_active_clusters": 4,
+    "silhouette": 0.4657,
+    "wssse": 938.1289,
+    "log_likelihood": null,
+    "min_cluster_size": 27,
+    "max_cluster_size": 108,
+    "cluster_sizes": {
+      "0": 37,
+      "1": 108,
+      "2": 90,
+      "3": 27
+    }
+  },
+  "raw_kmeans_best_k3plus": {
+    "run_name": "KMeans_raw_scaled_k4_seed42",
+    "algorithm": "KMeans",
+    "transform_mode": "raw_scaled",
+    "k": 4,
+    "seed": 42,
+    "n_active_clusters": 4,
+    "silhouette": 0.4657,
+    "wssse": 938.1289,
+    "log_likelihood": null,
+    "min_cluster_size": 27,
+    "max_cluster_size": 108,
+    "cluster_sizes": {
+      "0": 37,
+      "1": 108,
+      "2": 90,
+      "3": 27
+    }
+  },
+  "winner": {
+    "algorithm": "KMeans",
+    "transform_mode": "log1p_scaled",
+    "k": 4,
+    "seed": 42,
+    "silhouette": 0.4417,
+    "wssse": 964.2909,
+    "log_likelihood": null,
+    "min_cluster_size": 34,
+    "max_cluster_size": 125,
+    "cluster_sizes": {
+      "0": 125,
+      "1": 34,
+      "2": 46,
+      "3": 57
+    },
+    "kneedle_elbow_k": 5,
+    "min_cluster_size_threshold": 8,
+    "selection_rationale": "Selected KMeans (k=4, log1p_scaled) as the highest-Silhouette non-degenerate model (min_cluster_size>=8) within the Kneedle elbow neighborhood (elbow_k=5, k in [4..6]); silhouette=0.4417, min/max cluster sizes=34/125.",
+    "cluster_sizes_relabeled": {
+      "0": 125,
+      "1": 46,
+      "2": 57,
+      "3": 34
+    }
+  },
+  "stability": {
+    "algorithm": "KMeans",
+    "k": 4,
+    "seeds": [
+      42,
+      7,
+      123,
+      2024,
+      999
+    ],
+    "n_pairs": 10,
+    "ari_mean": 0.7277,
+    "ari_std": 0.1371,
+    "ari_min": 0.6043,
+    "ari_max": 0.9913,
+    "per_seed": [
+      {
+        "seed": 42,
+        "silhouette": 0.4417,
+        "wssse": 964.2909,
+        "log_likelihood": null,
+        "min_cluster_size": 34,
+        "max_cluster_size": 125
+      },
+      {
+        "seed": 7,
+        "silhouette": 0.4276,
+        "wssse": 956.5766,
+        "log_likelihood": null,
+        "min_cluster_size": 33,
+        "max_cluster_size": 99
+      },
+      {
+        "seed": 123,
+        "silhouette": 0.4168,
+        "wssse": 967.0069,
+        "log_likelihood": null,
+        "min_cluster_size": 34,
+        "max_cluster_size": 98
+      },
+      {
+        "seed": 2024,
+        "silhouette": 0.417,
+        "wssse": 967.1867,
+        "log_likelihood": null,
+        "min_cluster_size": 33,
+        "max_cluster_size": 98
+      },
+      {
+        "seed": 999,
+        "silhouette": 0.4296,
+        "wssse": 956.8606,
+        "log_likelihood": null,
+        "min_cluster_size": 33,
+        "max_cluster_size": 101
+      }
+    ],
+    "pairwise_aris": [
+      {
+        "seed_a": 42,
+        "seed_b": 7,
+        "ari": 0.7015
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 123,
+        "ari": 0.6122
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 2024,
+        "ari": 0.6043
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 999,
+        "ari": 0.7104
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 123,
+        "ari": 0.6692
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 2024,
+        "ari": 0.6696
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 999,
+        "ari": 0.9682
+      },
+      {
+        "seed_a": 123,
+        "seed_b": 2024,
+        "ari": 0.9913
+      },
+      {
+        "seed_a": 123,
+        "seed_b": 999,
+        "ari": 0.6749
+      },
+      {
+        "seed_a": 2024,
+        "seed_b": 999,
+        "ari": 0.6752
+      }
+    ]
+  },
+  "sweep_results": [
+    {
+      "run_name": "KMeans_log1p_scaled_k2_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 2,
+      "seed": 42,
+      "n_active_clusters": 2,
+      "silhouette": 0.489,
+      "wssse": 1497.9434,
+      "log_likelihood": null,
+      "min_cluster_size": 73,
+      "max_cluster_size": 189,
+      "cluster_sizes": {
+        "0": 189,
+        "1": 73
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k3_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 3,
+      "seed": 42,
+      "n_active_clusters": 3,
+      "silhouette": 0.4601,
+      "wssse": 1206.1278,
+      "log_likelihood": null,
+      "min_cluster_size": 36,
+      "max_cluster_size": 178,
+      "cluster_sizes": {
+        "0": 178,
+        "1": 36,
+        "2": 48
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k4_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 4,
+      "seed": 42,
+      "n_active_clusters": 4,
+      "silhouette": 0.4417,
+      "wssse": 964.2909,
+      "log_likelihood": null,
+      "min_cluster_size": 34,
+      "max_cluster_size": 125,
+      "cluster_sizes": {
+        "0": 125,
+        "1": 34,
+        "2": 46,
+        "3": 57
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k5_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 5,
+      "seed": 42,
+      "n_active_clusters": 5,
+      "silhouette": 0.4151,
+      "wssse": 807.1964,
+      "log_likelihood": null,
+      "min_cluster_size": 31,
+      "max_cluster_size": 80,
+      "cluster_sizes": {
+        "0": 67,
+        "1": 31,
+        "2": 80,
+        "3": 50,
+        "4": 34
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k6_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 6,
+      "seed": 42,
+      "n_active_clusters": 6,
+      "silhouette": 0.4328,
+      "wssse": 744.0909,
+      "log_likelihood": null,
+      "min_cluster_size": 7,
+      "max_cluster_size": 88,
+      "cluster_sizes": {
+        "0": 58,
+        "1": 31,
+        "2": 32,
+        "3": 46,
+        "4": 7,
+        "5": 88
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k7_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 7,
+      "seed": 42,
+      "n_active_clusters": 7,
+      "silhouette": 0.4188,
+      "wssse": 670.5221,
+      "log_likelihood": null,
+      "min_cluster_size": 21,
+      "max_cluster_size": 62,
+      "cluster_sizes": {
+        "0": 55,
+        "1": 23,
+        "2": 33,
+        "3": 38,
+        "4": 21,
+        "5": 62,
+        "6": 30
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k8_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 8,
+      "seed": 42,
+      "n_active_clusters": 8,
+      "silhouette": 0.3812,
+      "wssse": 650.9704,
+      "log_likelihood": null,
+      "min_cluster_size": 7,
+      "max_cluster_size": 57,
+      "cluster_sizes": {
+        "0": 52,
+        "1": 30,
+        "2": 31,
+        "3": 33,
+        "4": 7,
+        "5": 57,
+        "6": 38,
+        "7": 14
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k9_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 9,
+      "seed": 42,
+      "n_active_clusters": 9,
+      "silhouette": 0.4354,
+      "wssse": 562.2574,
+      "log_likelihood": null,
+      "min_cluster_size": 7,
+      "max_cluster_size": 54,
+      "cluster_sizes": {
+        "0": 26,
+        "1": 29,
+        "2": 7,
+        "3": 8,
+        "4": 54,
+        "5": 54,
+        "6": 43,
+        "7": 18,
+        "8": 23
+      }
+    },
+    {
+      "run_name": "KMeans_log1p_scaled_k10_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 10,
+      "seed": 42,
+      "n_active_clusters": 10,
+      "silhouette": 0.3871,
+      "wssse": 561.6015,
+      "log_likelihood": null,
+      "min_cluster_size": 8,
+      "max_cluster_size": 47,
+      "cluster_sizes": {
+        "0": 23,
+        "1": 23,
+        "2": 18,
+        "3": 47,
+        "4": 8,
+        "5": 29,
+        "6": 17,
+        "7": 45,
+        "8": 29,
+        "9": 23
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k2_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 2,
+      "seed": 42,
+      "n_active_clusters": 2,
+      "silhouette": 0.489,
+      "wssse": 1497.9434,
+      "log_likelihood": null,
+      "min_cluster_size": 73,
+      "max_cluster_size": 189,
+      "cluster_sizes": {
+        "0": 73,
+        "1": 189
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k3_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 3,
+      "seed": 42,
+      "n_active_clusters": 3,
+      "silhouette": 0.3632,
+      "wssse": 1250.3901,
+      "log_likelihood": null,
+      "min_cluster_size": 71,
+      "max_cluster_size": 118,
+      "cluster_sizes": {
+        "0": 73,
+        "1": 71,
+        "2": 118
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k4_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 4,
+      "seed": 42,
+      "n_active_clusters": 4,
+      "silhouette": 0.3546,
+      "wssse": 1027.6735,
+      "log_likelihood": null,
+      "min_cluster_size": 34,
+      "max_cluster_size": 99,
+      "cluster_sizes": {
+        "0": 34,
+        "1": 39,
+        "2": 99,
+        "3": 90
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k5_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 5,
+      "seed": 42,
+      "n_active_clusters": 5,
+      "silhouette": 0.3133,
+      "wssse": 901.8421,
+      "log_likelihood": null,
+      "min_cluster_size": 34,
+      "max_cluster_size": 90,
+      "cluster_sizes": {
+        "0": 34,
+        "1": 39,
+        "2": 57,
+        "3": 42,
+        "4": 90
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k6_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 6,
+      "seed": 42,
+      "n_active_clusters": 6,
+      "silhouette": 0.3636,
+      "wssse": 770.9205,
+      "log_likelihood": null,
+      "min_cluster_size": 29,
+      "max_cluster_size": 61,
+      "cluster_sizes": {
+        "0": 34,
+        "1": 39,
+        "2": 57,
+        "3": 42,
+        "4": 29,
+        "5": 61
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k7_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 7,
+      "seed": 42,
+      "n_active_clusters": 7,
+      "silhouette": 0.3607,
+      "wssse": 716.2815,
+      "log_likelihood": null,
+      "min_cluster_size": 14,
+      "max_cluster_size": 61,
+      "cluster_sizes": {
+        "0": 34,
+        "1": 25,
+        "2": 14,
+        "3": 57,
+        "4": 42,
+        "5": 29,
+        "6": 61
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k8_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 8,
+      "seed": 42,
+      "n_active_clusters": 8,
+      "silhouette": 0.3428,
+      "wssse": 680.9127,
+      "log_likelihood": null,
+      "min_cluster_size": 12,
+      "max_cluster_size": 62,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 12,
+        "2": 22,
+        "3": 17,
+        "4": 43,
+        "5": 56,
+        "6": 28,
+        "7": 62
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k9_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 9,
+      "seed": 42,
+      "n_active_clusters": 9,
+      "silhouette": 0.2885,
+      "wssse": 652.1164,
+      "log_likelihood": null,
+      "min_cluster_size": 12,
+      "max_cluster_size": 56,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 12,
+        "2": 22,
+        "3": 17,
+        "4": 43,
+        "5": 56,
+        "6": 28,
+        "7": 42,
+        "8": 20
+      }
+    },
+    {
+      "run_name": "BisectingKMeans_log1p_scaled_k10_seed42",
+      "algorithm": "BisectingKMeans",
+      "transform_mode": "log1p_scaled",
+      "k": 10,
+      "seed": 42,
+      "n_active_clusters": 10,
+      "silhouette": 0.2255,
+      "wssse": 629.2719,
+      "log_likelihood": null,
+      "min_cluster_size": 12,
+      "max_cluster_size": 43,
+      "cluster_sizes": {
+        "0": 22,
+        "1": 12,
+        "2": 22,
+        "3": 17,
+        "4": 43,
+        "5": 24,
+        "6": 32,
+        "7": 28,
+        "8": 42,
+        "9": 20
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k2_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 2,
+      "seed": 42,
+      "n_active_clusters": 2,
+      "silhouette": 0.1307,
+      "wssse": null,
+      "log_likelihood": -1090.4688,
+      "min_cluster_size": 128,
+      "max_cluster_size": 134,
+      "cluster_sizes": {
+        "0": 134,
+        "1": 128
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k3_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 3,
+      "seed": 42,
+      "n_active_clusters": 3,
+      "silhouette": 0.1844,
+      "wssse": null,
+      "log_likelihood": -690.8854,
+      "min_cluster_size": 66,
+      "max_cluster_size": 110,
+      "cluster_sizes": {
+        "0": 110,
+        "1": 66,
+        "2": 86
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k4_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 4,
+      "seed": 42,
+      "n_active_clusters": 4,
+      "silhouette": 0.0822,
+      "wssse": null,
+      "log_likelihood": -384.1343,
+      "min_cluster_size": 45,
+      "max_cluster_size": 112,
+      "cluster_sizes": {
+        "0": 45,
+        "1": 49,
+        "2": 112,
+        "3": 56
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k5_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 5,
+      "seed": 42,
+      "n_active_clusters": 5,
+      "silhouette": 0.107,
+      "wssse": null,
+      "log_likelihood": -263.6103,
+      "min_cluster_size": 21,
+      "max_cluster_size": 97,
+      "cluster_sizes": {
+        "0": 53,
+        "1": 21,
+        "2": 35,
+        "3": 56,
+        "4": 97
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k6_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 6,
+      "seed": 42,
+      "n_active_clusters": 6,
+      "silhouette": 0.0994,
+      "wssse": null,
+      "log_likelihood": -310.0653,
+      "min_cluster_size": 12,
+      "max_cluster_size": 74,
+      "cluster_sizes": {
+        "0": 41,
+        "1": 62,
+        "2": 47,
+        "3": 12,
+        "4": 74,
+        "5": 26
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k7_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 7,
+      "seed": 42,
+      "n_active_clusters": 7,
+      "silhouette": 0.1113,
+      "wssse": null,
+      "log_likelihood": -82.5076,
+      "min_cluster_size": 20,
+      "max_cluster_size": 65,
+      "cluster_sizes": {
+        "0": 35,
+        "1": 65,
+        "2": 39,
+        "3": 27,
+        "4": 20,
+        "5": 50,
+        "6": 26
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k8_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 8,
+      "seed": 42,
+      "n_active_clusters": 8,
+      "silhouette": 0.0959,
+      "wssse": null,
+      "log_likelihood": 71.4777,
+      "min_cluster_size": 19,
+      "max_cluster_size": 54,
+      "cluster_sizes": {
+        "0": 24,
+        "1": 23,
+        "2": 35,
+        "3": 19,
+        "4": 35,
+        "5": 37,
+        "6": 35,
+        "7": 54
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k9_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 9,
+      "seed": 42,
+      "n_active_clusters": 9,
+      "silhouette": 0.136,
+      "wssse": null,
+      "log_likelihood": 549.5311,
+      "min_cluster_size": 8,
+      "max_cluster_size": 58,
+      "cluster_sizes": {
+        "0": 20,
+        "1": 53,
+        "2": 27,
+        "3": 58,
+        "4": 24,
+        "5": 8,
+        "6": 9,
+        "7": 32,
+        "8": 31
+      }
+    },
+    {
+      "run_name": "GaussianMixture_log1p_scaled_k10_seed42",
+      "algorithm": "GaussianMixture",
+      "transform_mode": "log1p_scaled",
+      "k": 10,
+      "seed": 42,
+      "n_active_clusters": 10,
+      "silhouette": 0.0931,
+      "wssse": null,
+      "log_likelihood": 208.4485,
+      "min_cluster_size": 9,
+      "max_cluster_size": 46,
+      "cluster_sizes": {
+        "0": 37,
+        "1": 34,
+        "2": 19,
+        "3": 35,
+        "4": 9,
+        "5": 23,
+        "6": 19,
+        "7": 46,
+        "8": 19,
+        "9": 21
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k2_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 2,
+      "seed": 42,
+      "n_active_clusters": 2,
+      "silhouette": 0.4504,
+      "wssse": 1532.4972,
+      "log_likelihood": null,
+      "min_cluster_size": 78,
+      "max_cluster_size": 184,
+      "cluster_sizes": {
+        "0": 184,
+        "1": 78
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k3_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 3,
+      "seed": 42,
+      "n_active_clusters": 3,
+      "silhouette": 0.3967,
+      "wssse": 1248.0814,
+      "log_likelihood": null,
+      "min_cluster_size": 39,
+      "max_cluster_size": 144,
+      "cluster_sizes": {
+        "0": 39,
+        "1": 79,
+        "2": 144
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k4_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 4,
+      "seed": 42,
+      "n_active_clusters": 4,
+      "silhouette": 0.4657,
+      "wssse": 938.1289,
+      "log_likelihood": null,
+      "min_cluster_size": 27,
+      "max_cluster_size": 108,
+      "cluster_sizes": {
+        "0": 37,
+        "1": 108,
+        "2": 90,
+        "3": 27
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k5_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 5,
+      "seed": 42,
+      "n_active_clusters": 5,
+      "silhouette": 0.3921,
+      "wssse": 964.4012,
+      "log_likelihood": null,
+      "min_cluster_size": 10,
+      "max_cluster_size": 134,
+      "cluster_sizes": {
+        "0": 134,
+        "1": 32,
+        "2": 16,
+        "3": 10,
+        "4": 70
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k6_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 6,
+      "seed": 42,
+      "n_active_clusters": 6,
+      "silhouette": 0.4123,
+      "wssse": 705.9731,
+      "log_likelihood": null,
+      "min_cluster_size": 15,
+      "max_cluster_size": 82,
+      "cluster_sizes": {
+        "0": 62,
+        "1": 31,
+        "2": 15,
+        "3": 82,
+        "4": 18,
+        "5": 54
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k7_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 7,
+      "seed": 42,
+      "n_active_clusters": 7,
+      "silhouette": 0.4268,
+      "wssse": 648.3557,
+      "log_likelihood": null,
+      "min_cluster_size": 9,
+      "max_cluster_size": 77,
+      "cluster_sizes": {
+        "0": 24,
+        "1": 30,
+        "2": 9,
+        "3": 14,
+        "4": 77,
+        "5": 37,
+        "6": 71
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k8_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 8,
+      "seed": 42,
+      "n_active_clusters": 8,
+      "silhouette": 0.4136,
+      "wssse": 599.8459,
+      "log_likelihood": null,
+      "min_cluster_size": 7,
+      "max_cluster_size": 67,
+      "cluster_sizes": {
+        "0": 67,
+        "1": 33,
+        "2": 24,
+        "3": 31,
+        "4": 18,
+        "5": 16,
+        "6": 66,
+        "7": 7
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k9_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 9,
+      "seed": 42,
+      "n_active_clusters": 9,
+      "silhouette": 0.445,
+      "wssse": 513.992,
+      "log_likelihood": null,
+      "min_cluster_size": 8,
+      "max_cluster_size": 63,
+      "cluster_sizes": {
+        "0": 16,
+        "1": 27,
+        "2": 63,
+        "3": 27,
+        "4": 8,
+        "5": 30,
+        "6": 57,
+        "7": 8,
+        "8": 26
+      }
+    },
+    {
+      "run_name": "KMeans_raw_scaled_k10_seed42",
+      "algorithm": "KMeans",
+      "transform_mode": "raw_scaled",
+      "k": 10,
+      "seed": 42,
+      "n_active_clusters": 10,
+      "silhouette": 0.4428,
+      "wssse": 494.7769,
+      "log_likelihood": null,
+      "min_cluster_size": 8,
+      "max_cluster_size": 67,
+      "cluster_sizes": {
+        "0": 16,
+        "1": 28,
+        "2": 18,
+        "3": 55,
+        "4": 8,
+        "5": 30,
+        "6": 8,
+        "7": 8,
+        "8": 24,
+        "9": 67
+      }
+    }
+  ]
+}

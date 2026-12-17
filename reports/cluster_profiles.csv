@@ -1,0 +1,5 @@
+cluster,segment_count,segment_share_pct,title_count_mean,total_global_sales_mean,total_global_sales_sum,avg_global_sales_mean,na_share_mean,eu_share_mean,jp_share_mean,other_share_mean,avg_release_year_mean,top_examples
+0,125,47.71,111.26,59.51,7438.7,0.526,0.5188,0.2705,0.1311,0.0783,2006.61,"PS3/Action (304.0M, 373 titles); Wii/Sports (289.9M, 256 titles); X360/Shooter (277.2M, 197 titles)"
+1,46,17.56,13.63,19.13,879.95,1.447,0.5984,0.1429,0.2358,0.0225,1993.56,"NES/Platform (95.8M, 28 titles); GB/Role-Playing (88.2M, 21 titles); SNES/Platform (65.7M, 26 titles)"
+2,57,21.76,19.19,5.43,309.69,0.332,0.3803,0.3616,0.1515,0.1086,2012.19,"PS4/Role-Playing (25.8M, 47 titles); PSP/Platform (17.3M, 36 titles); 3DS/Racing (14.4M, 10 titles)"
+3,34,12.98,19.41,4.99,169.71,0.326,0.0838,0.0273,0.8771,0.0081,1997.43,"SNES/Role-Playing (36.4M, 50 titles); NES/Role-Playing (18.8M, 11 titles); SNES/Sports (17.9M, 49 titles)"

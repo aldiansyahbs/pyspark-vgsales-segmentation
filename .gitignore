@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# MLflow tracking
+mlruns/
+mlartifacts/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Spark local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
